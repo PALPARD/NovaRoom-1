@@ -128,11 +128,13 @@ export function ResetPasswordLink({ token }: ResetPasswordLinkProps) {
                     e2eePayload = rewrapped;
                     wipeChats = false;
                 } else {
-                    e2eePayload = (await generateUserE2EEBundle(password)).bundle;
+                    const generated = await generateUserE2EEBundle(password);
+                    e2eePayload = generated?.bundle ?? null;
                     wipeChats = true;
                 }
             } else {
-                e2eePayload = (await generateUserE2EEBundle(password)).bundle;
+                const generated = await generateUserE2EEBundle(password);
+                e2eePayload = generated?.bundle ?? null;
                 wipeChats = true;
             }
 
